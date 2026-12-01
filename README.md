@@ -4,6 +4,10 @@ Standalone, GitHub/Vercel-ready MVP for multi-document logistics intake, AI extr
 
 ## What is included
 
+- Refreshed high-contrast interface with a persistent light/dark theme toggle.
+- Automatic browser retry for Groq HTTP 429 rate-limit responses, using the retry delay returned by the API.
+- Reduced extraction output-token ceiling to 650 to help limit output-token consumption.
+
 - Multi-file upload for BOL, POD, PO, Packing List and Commercial Invoice.
 - AI extraction through a Vercel serverless endpoint and Groq.
 - Text-based PDF extraction in the browser using PDF.js.
@@ -105,6 +109,10 @@ Different documents may legitimately contain different references or quantity/we
 ├── vercel.json
 └── README.md
 ```
+
+## Groq rate limits
+
+The API now returns retry timing for HTTP 429 responses and the browser retries a document request up to three times with a short buffer. The output-token ceiling has been reduced to 650. Groq's organization-level output-tokens-per-minute quota still applies; if many documents are processed quickly, users may need to wait for the quota window to reset. Upgrading the Groq tier is optional, not required for the demo.
 
 ## Current MVP limitations
 

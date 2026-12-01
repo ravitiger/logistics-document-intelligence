@@ -27,12 +27,20 @@ export default async function handler(req, res) {
       headers: { "Authorization": `Bearer ${process.env.GROQ_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         model, messages: [{ role: "user", content: image ? content : prompt + "\n\nDOCUMENT TEXT:\n" + text }],
-        temperature: 0.1, max_completion_tokens: 1800,
-        response_format: { type: "json_object" }, reasoning_effort: "none"
+        temperature: 0.1, max_completion_tokens: 650,
+        response_format: { type: "json_object" }
       })
     });
     const payload = await response.json();
-    if (!response.ok) return res.status(response.status).json({ error: payload?.error?.message || "Groq extraction request failed." });
+    if (!response.ok) {
+      const message = payload?.error?.message || "Groq extraction request failed.";
+      const retryMatch = message.match(/try again in ([0-9.]+)s/i);
+      const retryHeader = Number(response.headers.get("retry-after"));
+      const retryAfterSeconds = response.status === 429
+        ? (Number.isFinite(retryHeader) && retryHeader > 0 ? retryHeader : (retryMatch ? Math.ceil(Number(retryMatch[1])) : 10))
+        : undefined;
+      return res.status(response.status).json({ error: message, ...(retryAfterSeconds ? { retryAfterSeconds } : {}) });
+    }
     let parsed;
     try { parsed = JSON.parse(payload.choices?.[0]?.message?.content || "{}"); }
     catch { return res.status(502).json({ error: "AI returned invalid JSON. Please retry." }); }
