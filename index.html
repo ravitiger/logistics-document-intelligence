@@ -47,19 +47,187 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 :root[data-theme="dark"] .exception{background:#2c261d;border-color:#614b2e}:root[data-theme="dark"] .exception strong{color:#f5c775}:root[data-theme="dark"] .exception p{color:#d0c1a7}
 :root[data-theme="dark"] .doc-row{border-color:var(--line);color:#dce6f1}:root[data-theme="dark"] .empty{color:#a4b3c5}:root[data-theme="dark"] .modal{background:#020811bb}:root[data-theme="dark"] .modal-card{background:#101d2e;border-color:var(--line);color:#e8eef6}:root[data-theme="dark"] .toast{background:#1d3b39;border-color:#387b6b;color:#c8fff0}
 
+
+.arch-flow{max-width:780px;margin:8px auto 4px;display:flex;flex-direction:column;align-items:stretch;gap:7px}
+.arch-node{border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:14px 18px;display:grid;grid-template-columns:42px 1fr;column-gap:12px;align-items:center}
+.arch-node b{font:600 13px 'Space Grotesk';color:var(--text)}.arch-node span,.arch-node small{grid-column:2;color:var(--muted);font-size:11px;line-height:1.5}.arch-node small{font-size:10px}
+.arch-icon{grid-row:1/4;width:38px;height:38px;border-radius:10px;background:rgba(8,127,112,.12);display:grid;place-items:center;font-size:18px}
+.arch-primary{border-color:rgba(8,127,112,.45);background:rgba(8,127,112,.055)}.arch-ai{border-color:rgba(53,121,201,.4);background:rgba(53,121,201,.055)}.arch-result{border-color:rgba(19,115,79,.4);background:rgba(19,115,79,.06)}
+.arch-arrow{text-align:center;color:var(--accent);font-size:20px;font-weight:700;line-height:1}
+.arch-split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.arch-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}
+.arch-component{padding:12px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}.arch-component:last-child{border-bottom:0}
+.arch-component b,.stack-list b{font-size:12px;color:var(--text)}.arch-component span,.stack-list span{font-size:11px;color:var(--muted);line-height:1.5}.arch-component em{font-style:normal;font-size:10px;color:var(--accent)}
+.stack-list>div{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:14px}.stack-list>div:last-child{border:0}.stack-list span{text-align:right}
+.arch-storage{margin-top:15px}.storage-box{padding:16px;border:1px solid var(--line);border-radius:11px;background:var(--panel2)}.storage-box h3{margin:12px 0 7px}.storage-box p,.arch-notice p{font-size:11px;color:var(--muted);line-height:1.7;margin:0}.arch-notice{margin-top:15px}.arch-notice b{font:600 13px 'Space Grotesk';color:var(--text)}
+@media(max-width:700px){.arch-grid,.arch-split{grid-template-columns:1fr}.stack-list>div{display:grid;gap:3px}.stack-list span{text-align:left}.arch-node{padding:12px}}
+
+
+/* AsthraWorks brand alignment — based on the approved brand guide */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+:root{
+ --brand-purple:#7138D8;--bg:#050E25;--panel:#0c1933;--panel2:#122344;--line:#263b60;--text:#F7F9FC;
+ --muted:#A8B9D1;--accent:#19D4E8;--accent2:#2588F5;--warn:#F2BE68;--danger:#FF8798;
+ --ok:#62D6B0;--shadow:0 14px 38px rgba(0,0,0,.23)
+}
+body{background:radial-gradient(ellipse at 88% 0%,rgba(37,136,245,.17),transparent 31%),radial-gradient(ellipse at 10% 20%,rgba(113,56,216,.12),transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}
+h1,h2,h3,.brand strong,.stat strong,.panel h3,.arch-node b{font-family:Manrope,Inter,sans-serif}
+.sidebar{background:#050E25;border-right:1px solid #20365b}
+.brand strong{color:#F7F9FC;font-size:17px;letter-spacing:.25px}.brand small{color:#91A9C8;font-size:11px}
+.mark{background:linear-gradient(135deg,#19D4E8,#2588F5);color:#06142d}
+.nav-label{color:#91A9C8;font-size:11px}.nav button{color:#C0CEE0;font-size:15px;font-weight:600;padding:13px}
+.nav button.active,.nav button:hover{background:linear-gradient(100deg,rgba(37,136,245,.22),rgba(25,212,232,.10));color:#fff}
+.nav .ico{color:#19D4E8}.side-foot{background:#0c1933;border-color:#263b60;color:#B7C6DB;font-size:13px}
+.topbar{background:rgba(5,14,37,.92);border-color:#20365b;backdrop-filter:blur(14px)}
+.crumb{color:#91A9C8;font-size:14px}.crumb b{color:#F7F9FC}
+.pill{background:#0c1933;border-color:#29436c;color:#B7C6DB;font-size:12px}
+.avatar{background:rgba(25,212,232,.14);color:#19D4E8}
+.content{max-width:1550px;padding:38px}
+.eyebrow{color:#19D4E8;font-size:12px;letter-spacing:2px}
+.page-head h1{color:#F7F9FC;font-size:36px;line-height:1.2;letter-spacing:-.8px;margin:9px 0}
+.sub{color:#B0C0D6;font-size:16px;line-height:1.65}
+.stat,.panel{background:linear-gradient(145deg,#10203d,#0b1831);border-color:#263b60;box-shadow:var(--shadow)}
+.stat{padding:23px}.stat-top{color:#B8C7DA;font-size:14px;font-weight:600}
+.stat strong{color:#fff;font-size:34px;margin:12px 0 5px}.stat small{color:#91A9C8;font-size:12px}
+.stat-icon{color:#19D4E8}.panel{padding:23px}.panel h3{color:#F7F9FC;font-size:17px}
+.panel-head small{color:#91A9C8;font-size:12px}
+th{color:#91A9C8;font-size:12px;letter-spacing:.6px;border-color:#263b60}
+td{color:#E0E9F4;font-size:13px;border-color:#20365b;padding:14px 10px}
+tr:hover td{background:rgba(37,136,245,.07)}
+.status{background:rgba(25,160,120,.16);color:#7FE2C1;font-size:11px;font-weight:700}
+.status.warn{background:rgba(242,190,104,.14);color:#F4C878}
+.status.danger{background:rgba(255,90,120,.14);color:#FF9BAA}
+.status.neutral{background:#1a2c4c;color:#C0CEE0}
+.bar{background:#1b3155}.bar i{background:linear-gradient(90deg,#19D4E8,#2588F5)}
+.btn{background:#122344;border-color:#34517d;color:#EAF2FB;font-size:13px;padding:11px 16px}
+.btn.primary{background:linear-gradient(100deg,#2588F5,#19BFD7);border-color:#2588F5;color:#04142c}
+.btn.primary:hover{filter:brightness(1.12)}
+.drop{background:#0b1932;border-color:#3b5882}.drop.drag{background:#102b4a;border-color:#19D4E8}
+.drop h3{color:#F7F9FC;font-size:19px}.drop p{color:#A8B9D1;font-size:14px}.drop .big{color:#19D4E8}
+.file-item{background:#0b1932;border-color:#263b60;color:#EAF2FB;font-size:13px}.file-item span{color:#91A9C8}
+.field{gap:8px;margin:15px 0}.field label{color:#B8C7DA;font-size:13px;font-weight:600}
+.field input,.field select{background:#08152d;border-color:#30496f;color:#F7F9FC;font-size:14px;padding:13px}
+.field input::placeholder{color:#8298B6}.hint{color:#91A9C8;font-size:12px;line-height:1.7}
+.exception{background:rgba(120,79,26,.18);border-color:#74582f}.exception strong{color:#F4C878;font-size:13px}.exception p{color:#D6C39F;font-size:12px}
+.doc-row{border-color:#263b60;color:#E5EDF7;padding:14px 0;font-size:13px}.doc-row span{color:#A8B9D1}
+.empty{color:#91A9C8;font-size:13px}.footer-note{color:#91A9C8;font-size:12px}
+.modal{background:rgba(1,7,20,.82)}.modal-card{background:#0b1932;border-color:#29436c;color:#F7F9FC}
+.toast{background:#0e3c42;border-color:#197c8b;color:#C9FAFF}
+.theme-toggle{min-width:96px}
+.arch-node{background:#0c1b36;border-color:#2a4168}.arch-node b{color:#F7F9FC;font-size:14px}
+.arch-node span,.arch-node small{color:#A8B9D1;font-size:12px}.arch-primary{background:rgba(37,136,245,.10);border-color:rgba(37,136,245,.55)}
+.arch-ai{background:rgba(113,56,216,.12);border-color:rgba(113,56,216,.55)}.arch-result{background:rgba(25,212,232,.08);border-color:rgba(25,212,232,.4)}
+.arch-component b,.stack-list b{color:#F7F9FC;font-size:13px}.arch-component span,.stack-list span{color:#A8B9D1;font-size:12px}
+.storage-box{background:#0c1b36;border-color:#2a4168}.storage-box h3{color:#F7F9FC}.storage-box p,.arch-notice p{color:#A8B9D1;font-size:12px}
+.arch-notice b{color:#F7F9FC;font-size:15px}
+.problem-solution{margin:26px 0 24px;padding:25px;border:1px solid #263b60;border-radius:16px;background:linear-gradient(120deg,rgba(37,136,245,.10),rgba(113,56,216,.08) 58%,rgba(25,212,232,.06))}
+.ps-heading h2{font:700 25px Manrope,Inter,sans-serif;color:#F7F9FC;margin:7px 0}.ps-heading p{font-size:15px;color:#A8B9D1;margin:0 0 18px}
+.ps-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.ps-card{border:1px solid #2a4168;border-radius:12px;padding:20px;background:rgba(5,14,37,.62)}
+.ps-card h3{font:700 18px Manrope,Inter,sans-serif;color:#F7F9FC;margin:12px 0}
+.ps-card ul{padding-left:20px;margin:10px 0 0;color:#B8C7DA;font-size:14px;line-height:1.75}
+.ps-card li{padding:3px 0}.ps-kicker{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:800;letter-spacing:1.4px;color:#91A9C8}
+.ps-symbol{width:25px;height:25px;border-radius:8px;display:grid;place-items:center;background:rgba(25,212,232,.14);color:#19D4E8;font-size:15px}
+.problem-card .ps-symbol{background:rgba(242,190,104,.15);color:#F2BE68}
+.solution-card{border-color:rgba(25,212,232,.4);background:linear-gradient(145deg,rgba(25,212,232,.07),rgba(5,14,37,.62))}
+.ps-outcome{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px;padding:13px 16px;border-radius:10px;background:rgba(25,212,232,.08);border:1px solid rgba(25,212,232,.2)}
+.ps-outcome b{font-size:10px;letter-spacing:1.4px;color:#19D4E8}.ps-outcome span{font-size:13px;color:#D9E8F5}
+@media(max-width:700px){.content{padding:22px}.page-head h1{font-size:30px}.sub{font-size:14px}.ps-grid{grid-template-columns:1fr}.problem-solution{padding:18px}.ps-card{padding:16px}.ps-card h3{font-size:17px}.ps-card ul{font-size:13px}}
+
+
+/* Correct, complete theme switching: all brand surfaces respond to data-theme */
+.brand{gap:12px;align-items:center}
+.brand-logo{display:block;width:54px;height:54px;object-fit:contain;flex:none;filter:drop-shadow(0 0 6px rgba(150,120,255,.45)) drop-shadow(0 0 12px rgba(34,211,238,.22))}
+.brand-copy strong{display:block;font:800 17px Manrope,Inter,sans-serif;letter-spacing:-.3px;color:#fff}
+.brand-copy strong span{background:linear-gradient(90deg,#2F7BFF,#22D3EE);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-copy small{display:block;color:#91A9C8;font-size:10px;letter-spacing:1.6px;margin-top:3px}
+:root[data-theme="dark"] body{background:radial-gradient(ellipse at 88% 0%,rgba(37,136,245,.17),transparent 31%),radial-gradient(ellipse at 10% 20%,rgba(113,56,216,.12),transparent 32%),#050E25;color:#F7F9FC}
+:root[data-theme="dark"] .sidebar{background:#050E25;border-color:#20365b}
+:root[data-theme="dark"] .topbar{background:rgba(5,14,37,.94);border-color:#20365b}
+:root[data-theme="dark"] .stat,:root[data-theme="dark"] .panel{background:linear-gradient(145deg,#10203d,#0b1831);border-color:#263b60;color:#F7F9FC}
+:root[data-theme="dark"] .page-head h1,:root[data-theme="dark"] .panel h3,:root[data-theme="dark"] .stat strong{color:#F7F9FC}
+:root[data-theme="dark"] .sub,:root[data-theme="dark"] .stat-top,:root[data-theme="dark"] .stat small,:root[data-theme="dark"] .panel-head small{color:#A8B9D1}
+:root[data-theme="dark"] th{color:#91A9C8;border-color:#263b60}
+:root[data-theme="dark"] td{color:#E0E9F4;border-color:#20365b}
+:root[data-theme="dark"] .btn{background:#122344;border-color:#34517d;color:#EAF2FB}
+:root[data-theme="dark"] .btn.primary{background:linear-gradient(100deg,#2588F5,#19BFD7);color:#04142c;border-color:#2588F5}
+:root[data-theme="dark"] .pill{background:#0c1933;border-color:#29436c;color:#B7C6DB}
+:root[data-theme="dark"] .drop{background:#0b1932;border-color:#3b5882}
+:root[data-theme="dark"] .drop h3{color:#F7F9FC}
+:root[data-theme="dark"] .drop p,:root[data-theme="dark"] .hint,:root[data-theme="dark"] .footer-note{color:#A8B9D1}
+:root[data-theme="dark"] .field label{color:#B8C7DA}
+:root[data-theme="dark"] .field input,:root[data-theme="dark"] .field select{background:#08152d;border-color:#30496f;color:#F7F9FC}
+:root[data-theme="dark"] .file-item{background:#0b1932;border-color:#263b60;color:#EAF2FB}
+:root[data-theme="dark"] .doc-row{border-color:#263b60;color:#E5EDF7}
+:root[data-theme="dark"] .modal-card{background:#0b1932;border-color:#29436c;color:#F7F9FC}
+:root[data-theme="dark"] .problem-solution{background:linear-gradient(120deg,rgba(37,136,245,.10),rgba(113,56,216,.08) 58%,rgba(25,212,232,.06));border-color:#263b60}
+:root[data-theme="light"] body{background:#F3F6FC;color:#14233D}
+:root[data-theme="light"] .sidebar{background:#fff;border-color:#DCE4F0}
+:root[data-theme="light"] .brand-copy strong{color:#14233D}
+:root[data-theme="light"] .brand-copy small{color:#637895}
+:root[data-theme="light"] .nav-label{color:#71839E}
+:root[data-theme="light"] .nav button{color:#425675}
+:root[data-theme="light"] .nav button.active,:root[data-theme="light"] .nav button:hover{background:linear-gradient(100deg,rgba(37,136,245,.12),rgba(25,212,232,.10));color:#102747}
+:root[data-theme="light"] .side-foot{background:#F5F8FD;border-color:#DCE4F0;color:#536987}
+:root[data-theme="light"] .topbar{background:rgba(255,255,255,.94);border-color:#DCE4F0}
+:root[data-theme="light"] .crumb{color:#657A98}
+:root[data-theme="light"] .crumb b{color:#1A2F4F}
+:root[data-theme="light"] .page-head h1{color:#102747}
+:root[data-theme="light"] .sub{color:#5B6F8D}
+:root[data-theme="light"] .eyebrow{color:#087EAA}
+:root[data-theme="light"] .stat,:root[data-theme="light"] .panel{background:#fff;border-color:#DCE4F0;box-shadow:0 10px 30px rgba(20,45,80,.07);color:#1A2F4F}
+:root[data-theme="light"] .stat-top,:root[data-theme="light"] .panel-head small{color:#627795}
+:root[data-theme="light"] .stat strong,:root[data-theme="light"] .panel h3{color:#142B4A}
+:root[data-theme="light"] .stat small{color:#71839E}
+:root[data-theme="light"] th{color:#71839E;border-color:#E3EAF3}
+:root[data-theme="light"] td{color:#304765;border-color:#E7EDF5}
+:root[data-theme="light"] tr:hover td{background:#F5F9FE}
+:root[data-theme="light"] .btn{background:#fff;border-color:#D3DFED;color:#263F60}
+:root[data-theme="light"] .btn.primary{background:linear-gradient(100deg,#2588F5,#19BFD7);border-color:#2588F5;color:#061832}
+:root[data-theme="light"] .pill{background:#F7FAFE;border-color:#D8E2EF;color:#536987}
+:root[data-theme="light"] .avatar{background:#E5F6FA;color:#087EAA}
+:root[data-theme="light"] .drop{background:#F8FBFF;border-color:#A9BED8}
+:root[data-theme="light"] .drop h3{color:#1A3455}
+:root[data-theme="light"] .drop p,:root[data-theme="light"] .hint{color:#607795}
+:root[data-theme="light"] .field label{color:#425B7B}
+:root[data-theme="light"] .field input,:root[data-theme="light"] .field select{background:#fff;border-color:#D4DFEC;color:#1B304D}
+:root[data-theme="light"] .field input::placeholder{color:#91A0B5}
+:root[data-theme="light"] .file-item{background:#F7FAFE;border-color:#DFE7F1;color:#2A4260}
+:root[data-theme="light"] .doc-row{border-color:#E3EAF3;color:#304765}
+:root[data-theme="light"] .modal{background:rgba(12,29,54,.48)}
+:root[data-theme="light"] .modal-card{background:#fff;border-color:#DCE4F0;color:#1A2F4F}
+:root[data-theme="light"] .problem-solution{background:linear-gradient(120deg,rgba(37,136,245,.08),rgba(113,56,216,.05) 58%,rgba(25,212,232,.06));border-color:#D6E2F0}
+:root[data-theme="light"] .ps-heading h2,:root[data-theme="light"] .ps-card h3{color:#142B4A}
+:root[data-theme="light"] .ps-heading p,:root[data-theme="light"] .ps-card ul{color:#506783}
+:root[data-theme="light"] .ps-card{background:rgba(255,255,255,.86);border-color:#D7E2EF}
+:root[data-theme="light"] .solution-card{background:linear-gradient(145deg,rgba(25,212,232,.07),#fff);border-color:#B7DCE7}
+:root[data-theme="light"] .ps-outcome{background:#EAF8FC;border-color:#C7EAF2}
+:root[data-theme="light"] .ps-outcome span{color:#35536D}
+:root[data-theme="light"] .arch-node{background:#F5F8FD;border-color:#D4E0EE}
+:root[data-theme="light"] .arch-node b{color:#173251}
+:root[data-theme="light"] .arch-node span,:root[data-theme="light"] .arch-node small{color:#607795}
+:root[data-theme="light"] .arch-primary{background:#EDF5FF;border-color:#B7D3F5}
+:root[data-theme="light"] .arch-ai{background:#F4F0FC;border-color:#D8C9F4}
+:root[data-theme="light"] .arch-result{background:#ECFAF8;border-color:#BCE6DE}
+:root[data-theme="light"] .arch-component b,:root[data-theme="light"] .stack-list b,:root[data-theme="light"] .arch-notice b{color:#173251}
+:root[data-theme="light"] .arch-component span,:root[data-theme="light"] .stack-list span,:root[data-theme="light"] .storage-box p,:root[data-theme="light"] .arch-notice p{color:#607795}
+:root[data-theme="light"] .storage-box{background:#F5F8FD;border-color:#D4E0EE}
+:root[data-theme="light"] .storage-box h3{color:#173251}
+
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
-<script>(function(){const saved=localStorage.getItem('aw-logistics-theme');document.documentElement.dataset.theme=saved==='dark'?'dark':'light';})();</script>
+<script>(function(){const saved=localStorage.getItem('aw-logistics-theme');document.documentElement.dataset.theme=(saved==='light'||saved==='dark')?saved:'dark';})();</script>
 <body>
 <div class="shell">
 <aside class="sidebar">
- <div class="brand"><div class="mark">A</div><div><strong>ASTHRAWORKS</strong><small>LOGISTICS INTELLIGENCE</small></div></div>
+ <div class="brand"><img class="brand-logo" src="/assets/asthraworks-mark.webp" alt="AsthraWorks logo"><div class="brand-copy"><strong>ASTHRA<span>WORKS</span></strong><small>LOGISTICS INTELLIGENCE</small></div></div>
  <div><div class="nav-label">WORKSPACE</div><nav class="nav">
   <button class="active" data-page="dashboard"><span class="ico">◫</span> Overview</button>
   <button data-page="new"><span class="ico">＋</span> New Shipment</button>
   <button data-page="shipments"><span class="ico">▤</span> Shipment Records</button>
   <button data-page="exceptions"><span class="ico">⚑</span> Exceptions</button>
+  <button data-page="architecture"><span class="ico">⌘</span> Architecture</button>
  </nav></div>
  <div class="side-foot"><b style="color:var(--accent)">DEMO WORKSPACE</b><br>Files and shipment records are stored in this browser only. AI extraction sends document content securely through the server API to Groq.</div>
 </aside>
@@ -68,6 +236,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
  <div class="content">
   <section class="page active" id="page-dashboard">
    <div class="page-head"><div><div class="eyebrow">OPERATIONS SNAPSHOT</div><h1>Logistics Command Center</h1><div class="sub">A unified view of shipment documents, processing activity and exceptions.</div></div><button class="btn primary" onclick="showPage('new')">＋ Create shipment</button></div>
+
+
    <div class="stats">
     <div class="stat"><div class="stat-top">Total shipments <span class="stat-icon">▤</span></div><strong id="stat-shipments">0</strong><small>Tracked in this browser</small></div>
     <div class="stat"><div class="stat-top">Documents processed <span class="stat-icon">▧</span></div><strong id="stat-docs">0</strong><small>Across all shipments</small></div>
@@ -105,6 +275,77 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
    <div class="page-head"><div><div class="eyebrow">RECORD MANAGEMENT</div><h1>Shipment records</h1><div class="sub">Review extracted shipment data and document processing outcomes.</div></div><button class="btn" onclick="exportAll()">Export all records ↓</button></div>
    <div class="panel"><div class="field"><input id="search" placeholder="Search shipment ID, PO, shipper or consignee..." oninput="renderAll()"></div><div class="table-wrap"><table><thead><tr><th>SHIPMENT</th><th>REFERENCE</th><th>SHIPPER → CONSIGNEE</th><th>DOCS</th><th>STATUS</th><th></th></tr></thead><tbody id="shipments-table"></tbody></table></div></div>
   </section>
+
+  <section class="page" id="page-architecture">
+   <section class="problem-solution">
+    <div class="ps-heading"><div class="eyebrow">WHY LOGISTICS DOCUMENT INTELLIGENCE</div><h2>From document overload to shipment clarity.</h2><p>Turn disconnected shipping paperwork into structured, reviewable shipment information.</p></div>
+    <div class="ps-grid">
+     <article class="ps-card problem-card">
+      <div class="ps-kicker"><span class="ps-symbol">!</span> THE PROBLEM</div>
+      <h3>Important shipment information is trapped in documents.</h3>
+      <ul>
+       <li>Teams manually re-enter details from purchase orders, bills of lading, packing lists, invoices and proof of delivery.</li>
+       <li>Shipment references, quantities, weights and delivery details can differ across documents.</li>
+       <li>Missing paperwork and discrepancies are difficult to spot quickly when documents are reviewed separately.</li>
+       <li>Manual checking slows down shipment reconciliation and exception follow-up.</li>
+      </ul>
+     </article>
+     <article class="ps-card solution-card">
+      <div class="ps-kicker"><span class="ps-symbol">✓</span> THE ASTHRAWORKS SOLUTION</div>
+      <h3>One review flow for the documents behind each shipment.</h3>
+      <ul>
+       <li>Upload multiple logistics documents together and classify them by document type.</li>
+       <li>Use AI to extract key shipment fields into a consistent structured format.</li>
+       <li>Automatically compare available references, parties, quantities and weights across documents.</li>
+       <li>Highlight missing documents and discrepancies for human verification, then export reviewed data.</li>
+      </ul>
+     </article>
+    </div>
+    <div class="ps-outcome"><b>THE INTENDED OUTCOME</b><span>Less manual data entry · Earlier discrepancy visibility · A clearer shipment review process</span></div>
+   </section>
+
+   <div class="page-head"><div><div class="eyebrow">SOLUTION BLUEPRINT</div><h1>Application Architecture</h1><div class="sub">How documents move through the AsthraWorks Logistics Document Intelligence demo, from upload to validated shipment records.</div></div></div>
+   <div class="panel arch-panel">
+    <div class="panel-head"><h3>End-to-end processing flow</h3><small>Current MVP architecture</small></div>
+    <div class="arch-flow">
+     <div class="arch-node"><div class="arch-icon">👤</div><b>Operations user</b><span>Uploads multiple shipment documents</span></div>
+     <div class="arch-arrow">↓</div>
+     <div class="arch-node arch-primary"><div class="arch-icon">🖥️</div><b>Web application</b><span>HTML · CSS · JavaScript · PDF.js</span><small>Vercel static hosting</small></div>
+     <div class="arch-arrow">↓</div>
+     <div class="arch-split">
+      <div class="arch-node"><div class="arch-icon">📄</div><b>Text extraction</b><span>PDF.js reads selectable PDF text</span></div>
+      <div class="arch-node"><div class="arch-icon">🖼️</div><b>Image processing</b><span>PNG / JPG / WEBP sent as image input</span></div>
+     </div>
+     <div class="arch-arrow">↓</div>
+     <div class="arch-node arch-primary"><div class="arch-icon">⚙️</div><b>Vercel serverless API</b><span>/api/extract-document</span><small>API key stays server-side · rate-limit retry</small></div>
+     <div class="arch-arrow">↓</div>
+     <div class="arch-node arch-ai"><div class="arch-icon">✦</div><b>Groq AI extraction</b><span>Configured Qwen model returns structured fields</span><small>AI suggests values; it does not decide validation status</small></div>
+     <div class="arch-arrow">↓</div>
+     <div class="arch-node arch-primary"><div class="arch-icon">✓</div><b>Rule-based validation engine</b><span>Compares references, quantities, weights, parties and required documents</span><small>Runs in the browser after extraction</small></div>
+     <div class="arch-arrow">↓</div>
+     <div class="arch-node arch-result"><div class="arch-icon">📊</div><b>Dashboard & human review</b><span>Shipment history · exceptions · review status · JSON export</span></div>
+    </div>
+   </div>
+   <div class="arch-grid">
+    <div class="panel"><div class="panel-head"><h3>Application components</h3><small>Current implementation</small></div>
+     <div class="arch-component"><b>Frontend</b><span>Responsive single-page application, theme preference and navigation</span><em>Vercel static hosting</em></div>
+     <div class="arch-component"><b>Document parser</b><span>PDF.js for text-based PDF pages; image upload for vision extraction</span><em>Browser-side</em></div>
+     <div class="arch-component"><b>Extraction API</b><span>Validates request, calls Groq and normalizes structured output</span><em>Vercel Function</em></div>
+     <div class="arch-component"><b>Validation engine</b><span>Deterministic comparison rules and exception generation</span><em>Browser-side JavaScript</em></div>
+     <div class="arch-component"><b>Local persistence</b><span>Shipment records and original file blobs stay in this browser</span><em>IndexedDB</em></div>
+    </div>
+    <div class="panel"><div class="panel-head"><h3>Technology stack</h3><small>Demo configuration</small></div>
+     <div class="stack-list"><div><b>UI</b><span>HTML · CSS · JavaScript</span></div><div><b>Hosting</b><span>Vercel</span></div><div><b>Backend</b><span>Vercel Serverless Functions</span></div><div><b>AI provider</b><span>Groq API · configured Qwen model</span></div><div><b>PDF parsing</b><span>PDF.js</span></div><div><b>Browser storage</b><span>IndexedDB</span></div><div><b>Source control</b><span>Separate GitHub repository</span></div></div>
+    </div>
+   </div>
+   <div class="panel arch-storage"><div class="panel-head"><h3>Data storage & production evolution</h3><small>Important architecture boundary</small></div>
+    <div class="arch-grid">
+     <div class="storage-box"><span class="status">CURRENT · DEMO</span><h3>Browser-local storage</h3><p>IndexedDB stores extracted shipment records, review status and uploaded file blobs on the visitor's device. Data is not shared across users or devices. Clearing browser data can remove it.</p></div>
+     <div class="storage-box future"><span class="status neutral">FUTURE · PRODUCTION</span><h3>Shared cloud data layer</h3><p>Supabase PostgreSQL for shipment and audit records, plus a private Supabase Storage bucket for original documents. Add authentication, tenant isolation, retention rules and signed access before real customer use.</p></div>
+    </div>
+   </div>
+   <div class="panel arch-notice"><b>Security and processing note</b><p>Document text or image content is sent to the server API and then to Groq for extraction. The Groq API key is kept in Vercel environment variables. This demo has no login and is not intended for confidential or production customer documents.</p></div>
+  </section>
   <section class="page" id="page-exceptions">
    <div class="page-head"><div><div class="eyebrow">HUMAN-IN-THE-LOOP REVIEW</div><h1>Exceptions & discrepancies</h1><div class="sub">Deterministic rules compare extracted values across shipment documents.</div></div></div>
    <div class="panel"><div class="panel-head"><h3>Open review items</h3><small>Auto-generated from validation rules</small></div><div id="exceptions-list"></div></div>
@@ -121,14 +362,14 @@ let selectedFiles=[];
 let db;
 const DB_NAME='asthraworks-logistics-demo', STORE='shipments';
 const themeBtn=document.getElementById('theme-toggle');
-function syncThemeButton(){const dark=document.documentElement.dataset.theme==='dark';themeBtn.textContent=dark?'☾ Dark':'☀ Light';themeBtn.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme')}
+function syncThemeButton(){const dark=document.documentElement.dataset.theme==='dark';themeBtn.textContent=dark?'☀ Light':'☾ Dark';themeBtn.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme')}
 themeBtn.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('aw-logistics-theme',next);syncThemeButton()});syncThemeButton();
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',3200)}
 function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>{db=r.result;resolve()};r.onerror=()=>reject(r.error)})}
 function allRecords(){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result.sort((a,b)=>b.createdAt-a.createdAt));r.onerror=()=>reject(r.error)})}
 function saveRecord(rec){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,'readwrite').objectStore(STORE).put(rec);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
 function deleteRecord(id){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,'readwrite').objectStore(STORE).delete(id);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
-function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('crumb').textContent=({dashboard:'Overview',new:'New Shipment',shipments:'Shipment Records',exceptions:'Exceptions'})[p];if(p==='shipments'||p==='exceptions')renderAll()}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('crumb').textContent=({dashboard:'Overview',new:'New Shipment',shipments:'Shipment Records',exceptions:'Exceptions',architecture:'Architecture'})[p];if(p==='shipments'||p==='exceptions')renderAll()}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 function guessType(name){let n=name.toLowerCase();if(n.includes('pod')||n.includes('delivery'))return'POD';if(n.includes('bol')||n.includes('lading'))return'BOL';if(n.includes('packing')||n.includes('pack'))return'Packing List';if(n.includes('invoice')||n.includes('commercial'))return'Commercial Invoice';if(n.includes('po')||n.includes('purchase'))return'PO';return'PO'}
 function addFiles(files){for(const f of files){if(f.size>5*1024*1024){toast(f.name+' exceeds 5 MB');continue}if(!selectedFiles.some(x=>x.file.name===f.name&&x.file.size===f.size))selectedFiles.push({file:f,type:guessType(f.name)})}renderFileList()}

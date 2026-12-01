@@ -2,6 +2,18 @@
 
 Standalone, GitHub/Vercel-ready MVP for multi-document logistics intake, AI extraction and deterministic cross-document validation.
 
+## V5 fixes
+
+- Repaired explicit light and dark theme styling so dashboard, upload, forms, architecture, modals and problem/solution sections all switch palettes.
+- Uses the original AsthraWorks symbol extracted from the approved main website source instead of the placeholder letter A.
+- Moved the logistics problem statement and solution explanation from Overview to the Architecture page.
+
+## Brand and positioning
+
+The UI follows the AsthraWorks brand guide: Deep Space Navy `#050E25`, Electric Purple `#7138D8`, Signal Blue `#2588F5`, Aqua Cyan `#19D4E8`, Soft Steel `#91A9C8` and Cloud White `#F7F9FC`. Headings use Manrope and body copy uses Inter. The app defaults to dark mode while retaining the persistent light/dark toggle.
+
+The overview includes a clear problem statement and solution summary for logistics teams: reduce manual re-entry from shipping documents, surface cross-document inconsistencies and missing paperwork, and support human review and structured export.
+
 ## What is included
 
 - Refreshed high-contrast interface with a persistent light/dark theme toggle.
@@ -14,6 +26,8 @@ Standalone, GitHub/Vercel-ready MVP for multi-document logistics intake, AI extr
 - Image extraction for PNG/JPG/WEBP using a Groq vision model.
 - Rule-based cross-document checks for PO/reference, shipper, consignee, delivery address, container/trailer, quantity, weight and missing POD.
 - Shipment dashboard, history, exception review, mark-reviewed workflow and JSON export.
+- In-app Architecture page showing the processing flow, technology stack, current browser storage and future production data architecture.
+- Overview page explains the logistics document problem, the AsthraWorks solution and intended operational outcomes.
 - Four synthetic sample scenarios with PDF documents.
 - No login, paid database or cloud document archive required for this demo.
 
